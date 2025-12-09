@@ -32,8 +32,8 @@ Sensor HC-SR04 dipasang ke pin TRIG = 9, ECHO = 8, dan servo dipasang pada pin 1
 
 Setelah wiring selesai, kode Arduino yang memuat fungsi Smart Door dan fungsi Spoofing diunggah. Di dalam kode, variabel:
 
-<img width="470" height="41" alt="Image" src="https://github.com/user-attachments/assets/cbea9fc5-bc69-4eef-9fe6-52e9cba4e4a9" />
-
+_bool is_spoofing_active = true;
+_
 diaktifkan untuk mensimulasikan bahwa Arduino sedang terinfeksi dan berada dalam kondisi diserang.
 
 Arduino akan menampilkan teks:
@@ -50,8 +50,7 @@ Namun pada proyek ini, mode spoofing sengaja diaktifkan sehingga data asli tidak
 
 Langkah 3 : Logika Serangan Spoofing Dijalankan
 Ketika spoofing aktif, bagian kode berikut bekerja:
-
-<img width="390" height="33" alt="Image" src="https://github.com/user-attachments/assets/1bb1b20e-2a8b-4f86-893a-14392206208f" />
+_distance = random(spoof_min, spoof_max);
 
 Kode ini memaksa Arduino MENGABAIKAN data sensor sebenarnya, dan menggantikannya dengan data palsu acak antara 5–40 cm. Artinya meskipun tidak ada objek di depan sensor, Arduino percaya bahwa ada benda yang sangat dekat.
 
@@ -114,10 +113,6 @@ Setelah spoofing dimatikan:
 - Pintu tidak lagi terbuka secara acak
 - Serial Monitor menampilkan satu jenis jarak saja (jarak asli)
 Ini menunjukkan bahwa serangan spoofing berhasil dihentikan.
-
-GAMBAR SERIAL MONITOR YANG SUDAH DI SPOOFING: 
-
-<img width="1366" height="768" alt="Image" src="https://github.com/user-attachments/assets/3f4c8a2c-6f96-414a-bd5b-fde5915eded1" />
 
 KODE Arduino Smart Door dengan Sensor Spoofing
 #include <Servo.h>
